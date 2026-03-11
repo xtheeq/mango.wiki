@@ -1,4 +1,5 @@
 
+
 ### How do I arrange tiled windows with my mouse?
 
 You can enable the `drag_tile_to_tile` option in your config. This allows you to drag a tiled window onto another to swap them.
@@ -89,3 +90,4 @@ You can also use `binds` (the `s` flag) to match by keysym instead of keycode:
 ```ini
 binds=ALT,q,killclient
 ```
+
