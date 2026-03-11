@@ -1,6 +1,6 @@
 
 
-**mango** is a Wayland compositor based on [**dwl**](https://codeberg.org/dwl/dwl/). It aims to be as lightweight as `dwl` and can be built completely within a few seconds, without compromising on functionality.
+**mango** is a Wayland compositor based on [dwl](https://codeberg.org/dwl/dwl/). It aims to be as lightweight as `dwl` and can be built completely within a few seconds, without compromising on functionality.
 
 > **ℹ️ Info — Philosophy:** **Lightweight & Fast Build**: mango is designed to be minimal yet functional. It compiles in seconds and offers a robust set of features out of the box.
 
