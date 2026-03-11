@@ -1,7 +1,3 @@
----
-title: Quick Start
-description: Basic configuration and first steps with mangowm.
----
 
 Now that you have mangowm installed, let's get your environment set up.
 

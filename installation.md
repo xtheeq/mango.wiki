@@ -1,7 +1,3 @@
----
-title: Installation
-description: Install mangowm on Arch, Fedora, Gentoo, Guix System, NixOS, PikaOS, or build from source.
----
 
 ## Package Installation
 

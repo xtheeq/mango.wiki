@@ -1,7 +1,3 @@
----
-title: IPC
-description: Control mangowm programmatically using mmsg.
----
 
 ## Introduction
 
