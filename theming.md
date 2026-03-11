@@ -39,7 +39,7 @@ You can also color-code windows based on their state:
 | Global | `globalcolor` | `0xb153a7ff` |
 | Overlay | `overlaycolor` | `0x14a57cff` |
 
-> **💡 Tip:** For scratchpad window sizing, see [Scratchpad](/docs/window-management/scratchpad) configuration.
+> **💡 Tip:** For scratchpad window sizing, see [Scratchpad](scratchpad) configuration.
 
 ## Cursor Theme
 

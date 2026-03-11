@@ -80,7 +80,7 @@ default_nmaster=1
 
 ## Switching Layouts
 
-You can switch layouts dynamically or set a default for specific tags using [Tag Rules](/docs/window-management/rules#tag-rules).
+You can switch layouts dynamically or set a default for specific tags using [Tag Rules](rules#tag-rules).
 
 **Keybinding Examples:**
 

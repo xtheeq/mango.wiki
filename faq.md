@@ -61,7 +61,7 @@ Then force it for your specific game:
 windowrule=force_tearing:1,title:Counter-Strike 2
 ```
 
-> **⚠️ Warning — AMD/Intel GPU users:** Some graphics cards require setting `WLR_DRM_NO_ATOMIC=1` before mango starts for tearing to work. Add it to `/etc/environment` and reboot, or launch mango with `WLR_DRM_NO_ATOMIC=1 mango`. See [Monitors — Tearing](/docs/configuration/monitors#tearing-game-mode) for details.
+> **⚠️ Warning — AMD/Intel GPU users:** Some graphics cards require setting `WLR_DRM_NO_ATOMIC=1` before mango starts for tearing to work. Add it to `/etc/environment` and reboot, or launch mango with `WLR_DRM_NO_ATOMIC=1 mango`. See [Monitors — Tearing](monitors#tearing-game-mode) for details.
 
 ---
 
@@ -94,4 +94,3 @@ You can also use `binds` (the `s` flag) to match by keysym instead of keycode:
 ```ini
 binds=ALT,q,killclient
 ```
-

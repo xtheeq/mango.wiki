@@ -63,7 +63,7 @@ gesturebind=MODIFIERS,DIRECTION,FINGERS,COMMAND,PARAMETERS
 - **Direction**: `up`, `down`, `left`, `right`
 - **Fingers**: `3` or `4`
 
-> **ℹ️ Info — Touchpad Setup Required:** Gestures require proper touchpad configuration. See [Input Devices](/docs/configuration/input) for touchpad settings like `tap_to_click` and `disable_while_typing`.
+> **ℹ️ Info — Touchpad Setup Required:** Gestures require proper touchpad configuration. See [Input Devices](input) for touchpad settings like `tap_to_click` and `disable_while_typing`.
 
 ### Examples
 
