@@ -1,4 +1,3 @@
-
 ## Syntax
 
 Key bindings follow this format:

@@ -1,4 +1,3 @@
-
 ## Overview Settings
 
 | Setting | Type | Default | Description |

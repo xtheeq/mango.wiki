@@ -1,4 +1,3 @@
-
 ## Enabling Animations
 
 mangowm supports animations for both standard windows and layer shell surfaces (like bars and notifications).

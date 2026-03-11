@@ -1,4 +1,3 @@
-
 ## Dimensions
 
 Control the sizing of window borders and gaps.

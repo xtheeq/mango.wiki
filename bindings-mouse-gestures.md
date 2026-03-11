@@ -1,4 +1,3 @@
-
 ## Mouse Bindings
 
 Assign actions to mouse button presses with optional modifier keys.
@@ -28,6 +27,7 @@ mousebind=NONE,btn_right,killclient,0
 mousebind=NONE,btn_middle,togglemaximizescreen,0
 ```
 
+---
 
 ## Axis Bindings
 
@@ -48,6 +48,7 @@ axisbind=SUPER,UP,viewtoleft_have_client
 axisbind=SUPER,DOWN,viewtoright_have_client
 ```
 
+---
 
 ## Gesture Bindings
 
@@ -80,6 +81,7 @@ gesturebind=none,up,4,toggleoverview
 gesturebind=none,down,4,toggleoverview
 ```
 
+---
 
 ## Switch Bindings
 

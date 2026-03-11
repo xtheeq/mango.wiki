@@ -1,4 +1,3 @@
-
 ## Configuration File
 
 mangowm uses a simple configuration file format. By default, it looks for a configuration file in `~/.config/mango/`.

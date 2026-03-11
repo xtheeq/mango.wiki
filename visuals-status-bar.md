@@ -1,4 +1,3 @@
-
 ## Module Configuration
 
 mangowm is compatible with Waybar's `ext/workspaces` module (Wayland standard) or the `dwl/tags` module. We recommend `ext/workspaces` for the best experience.

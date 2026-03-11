@@ -1,4 +1,3 @@
-
 Now that you have mangowm installed, let's get your environment set up.
 
 ## Initial Setup

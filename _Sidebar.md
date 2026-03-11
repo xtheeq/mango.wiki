@@ -1,33 +1,33 @@
 ## General
 
-*   [[installation|Installation]]
-*   [[quick-start|Quick Start]]
-*   [[ipc|Ipc]]
-*   [[faq|Faq]]
+- [[installation|Installation]]
+- [[quick-start|Quick Start]]
+- [[ipc|Ipc]]
+- [[faq|Faq]]
 
 ## Bindings
 
-*   [[keys|Keys]]
-*   [[mouse-gestures|Mouse Gestures]]
+- [[bindings-keys|Keys]]
+- [[bindings-mouse-gestures|Mouse Gestures]]
 
 ## Configuration
 
-*   [[basics|Basics]]
-*   [[monitors|Monitors]]
-*   [[input|Input]]
-*   [[xdg-portals|Xdg Portals]]
-*   [[miscellaneous|Miscellaneous]]
+- [[configuration-basics|Basics]]
+- [[configuration-monitors|Monitors]]
+- [[configuration-input|Input]]
+- [[configuration-xdg-portals|Xdg Portals]]
+- [[configuration-miscellaneous|Miscellaneous]]
 
 ## Visuals
 
-*   [[theming|Theming]]
-*   [[status-bar|Status Bar]]
-*   [[effects|Effects]]
-*   [[animations|Animations]]
+- [[visuals-theming|Theming]]
+- [[visuals-status-bar|Status Bar]]
+- [[visuals-effects|Effects]]
+- [[visuals-animations|Animations]]
 
 ## Window Management
 
-*   [[layouts|Layouts]]
-*   [[rules|Rules]]
-*   [[overview|Overview]]
-*   [[scratchpad|Scratchpad]]
+- [[window-management-layouts|Layouts]]
+- [[window-management-rules|Rules]]
+- [[window-management-overview|Overview]]
+- [[window-management-scratchpad|Scratchpad]]

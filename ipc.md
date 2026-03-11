@@ -1,4 +1,3 @@
-
 ## Introduction
 
 mangowm includes a powerful IPC (Inter-Process Communication) tool called `mmsg`. This allows you to query the window manager's state, watch for events, and execute commands from external scripts.

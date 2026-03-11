@@ -1,4 +1,3 @@
-
 ## System & Hardware
 
 | Setting | Default | Description |

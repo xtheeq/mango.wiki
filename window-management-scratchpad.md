@@ -1,4 +1,3 @@
-
 mangowm supports two types of scratchpads: the standard pool (Sway-like) and named scratchpads.
 
 ## Standard Scratchpad
@@ -18,6 +17,7 @@ bind=ALT,z,toggle_scratchpad
 bind=SUPER+SHIFT,i,restore_minimized
 ```
 
+---
 
 ## Named Scratchpad
 
@@ -55,6 +55,7 @@ bind=alt,h,toggle_named_scratchpad,st-yazi,none,st -c st-yazi -e yazi
 bind=alt,k,toggle_named_scratchpad,none,kitty-scratch,kitty -T kitty-scratch
 ```
 
+---
 
 ## Appearance
 

@@ -1,4 +1,3 @@
-
 ## Window Rules
 
 Window rules allow you to set specific properties (floating, opacity, size, animations, etc.) for applications based on their `appid` or `title`. You can set all parameters in one line, and if you both set appid and title, the window will only follow the rules when appid and title both match.
@@ -148,6 +147,7 @@ windowrule=isunglobal:1,appid:cheese
 bind=alt,h,toggle_named_scratchpad,st-yazi,none,st -c st-yazi -e yazi
 ```
 
+---
 
 ## Tag Rules
 
@@ -202,6 +202,7 @@ tagrule=id:6,monitor_name:HDMI-A-1,layout_name:monocle,no_render_border:1
 
 > **💡 Tip:** For Waybar configuration with persistent tags, see [Status Bar](/docs/visuals/status-bar) documentation.
 
+---
 
 ## Layer Rules
 

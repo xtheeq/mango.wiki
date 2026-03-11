@@ -1,4 +1,3 @@
-
 ## Portal Configuration
 
 You can customize portal settings via the following paths:
