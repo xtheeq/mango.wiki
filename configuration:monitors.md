@@ -57,7 +57,6 @@ monitorrule=make:Chimei Innolux Corporation,model:0x15F5,width:1920,height:1080,
 monitorrule=name:HEADLESS-.*,width:1920,height:1080,refresh:60,x:1926,y:0,scale:1,rr:0,vrr:0
 ```
 
----
 
 ## Monitor Spec Format
 
@@ -86,7 +85,6 @@ mmsg -d toggle_monitor,make:Chimei Innolux Corporation&&model:0x15F5
 mmsg -d toggle_monitor,serial:12345678
 ```
 
----
 
 ## Tearing (Game Mode)
 
@@ -136,7 +134,6 @@ Or run mango with the environment variable:
 WLR_DRM_NO_ATOMIC=1 mango
 ```
 
----
 
 ## GPU Compatibility
 
@@ -152,7 +149,6 @@ WLR_DRM_DEVICES=/dev/dri/card0:/dev/dri/card1 mango
 
 Some GPUs have compatibility issues with `syncobj_enable=1` — it may crash apps like `kitty` that use syncobj. Set `WLR_DRM_NO_ATOMIC=1` in `/etc/environment` and reboot to resolve this.
 
----
 
 ## Power Management
 
@@ -182,7 +178,6 @@ wlr-randr --output eDP-1 --on
 wlr-randr
 ```
 
----
 
 ## Screen Scale
 
@@ -243,7 +238,6 @@ monitorrule=name:eDP-1,width:1920,height:1080,refresh:60,x:0,y:0,scale:1.4,vrr:0
 
 > **⚠️ Warning:** Use a `DISPLAY` value other than `:1` to avoid conflicting with mangowm.
 
----
 
 ## Virtual Monitors
 

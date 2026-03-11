@@ -1,4 +1,0 @@
-# Bindings
-
-- [[Keys]]
-- [[Mouse Gestures]]

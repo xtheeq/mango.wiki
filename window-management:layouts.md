@@ -16,7 +16,6 @@ mangowm supports a variety of layouts that can be assigned per tag.
 - `vertical_deck`
 - `tgmix`
 
----
 
 ## Scroller Layout
 
@@ -54,7 +53,6 @@ scroller_default_proportion_single=1.0
 scroller_proportion_preset=0.5,0.8,1.0
 ```
 
----
 
 ## Master-Stack Layouts
 
@@ -77,7 +75,6 @@ default_mfact=0.55
 default_nmaster=1
 ```
 
----
 
 ## Switching Layouts
 

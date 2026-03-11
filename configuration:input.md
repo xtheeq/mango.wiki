@@ -29,7 +29,6 @@ xkb_rules_variant=dvorak
 xkb_rules_options=caps:escape,ctrl:nocaps
 ```
 
----
 
 ### Trackpad Settings
 
@@ -49,7 +48,6 @@ Specific settings for laptop touchpads. Some settings may require a relogin to t
 | `middle_button_emulation` | `0` | Emulate middle button. |
 | `swipe_min_threshold` | `1` | Minimum swipe threshold. |
 
----
 
 **Detailed descriptions:**
 
@@ -78,7 +76,6 @@ Specific settings for laptop touchpads. Some settings may require a relogin to t
   - `1` — Do not send events from this device.
   - `2` — Disable this device when an external pointer device is plugged in.
 
----
 
 ### Mouse Settings
 
@@ -95,9 +92,7 @@ Configuration for external mice.
 | `send_events_mode` | `0` | `0` (Enabled), `1` (Disabled), `2` (Disabled on external mouse). |
 | `button_map` | `0` | `0` (Left/right/middle), `1` (Left/middle/right). |
 
----
 
----
 
 ## Keyboard Layout Switching
 
@@ -119,7 +114,6 @@ bind=alt,shift_l,switch_keyboard_layout
 
 Use `mmsg -g -k` to query the current keyboard layout at any time.
 
----
 
 ## Input Method Editor (IME)
 

@@ -7,7 +7,6 @@ You can enable the `drag_tile_to_tile` option in your config. This allows you to
 drag_tile_to_tile=1
 ```
 
----
 
 ### Why is my background blurry or why does blur look wrong?
 
@@ -19,7 +18,6 @@ If you are experiencing **performance issues with blur**, make sure `blur_optimi
 blur_optimized=1
 ```
 
----
 
 ### Blur shows my wallpaper instead of the real background content
 
@@ -33,7 +31,6 @@ blur_optimized=0
 
 > **⚠️ Warning:** Disabling `blur_optimized` significantly increases GPU consumption and may cause rendering lag, especially on lower-end hardware.
 
----
 
 ### My games are lagging or stuttering
 
@@ -44,7 +41,6 @@ syncobj_enable=1
 adaptive_sync=1
 ```
 
----
 
 ### My games have high input latency
 
@@ -64,7 +60,6 @@ windowrule=force_tearing:1,title:Counter-Strike 2
 
 > **⚠️ Warning — AMD/Intel GPU users:** Some graphics cards require setting `WLR_DRM_NO_ATOMIC=1` before mango starts for tearing to work. Add it to `/etc/environment` and reboot, or launch mango with `WLR_DRM_NO_ATOMIC=1 mango`. See [Monitors — Tearing](/docs/configuration/monitors#tearing-game-mode) for details.
 
----
 
 ### How do I use pipes `|` in spawn commands?
 
@@ -74,7 +69,6 @@ The standard `spawn` command does not support shell pipes directly. You must use
 bind=SUPER,P,spawn_shell,echo "hello" | rofi -dmenu
 ```
 
----
 
 ### Certain key combinations do not work on my keyboard layout.
 

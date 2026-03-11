@@ -3,7 +3,6 @@
 
 mangowm is available as a pre-built package on several distributions. Choose your distribution below.
 
----
 
 ### Arch Linux
 
@@ -17,7 +16,6 @@ yay -S mangowm-git
 
 > **💡 Tip:** This package pulls the latest git version, ensuring you have the newest features and fixes.
 
----
 
 ### Fedora
 
@@ -35,7 +33,6 @@ Then, install the package:
 dnf install mangowm
 ```
 
----
 
 ### Gentoo
 
@@ -58,7 +55,6 @@ The package is hosted in the community-maintained **GURU** repository.
    emerge --ask --verbose gui-wm/mangowm
    ```
 
----
 
 ### Guix System
 
@@ -92,7 +88,6 @@ The package definition is described in the source repository.
 
 > **💡 Tip:** For more information, see the [Guix System documentation](https://guix.gnu.org/manual/devel/en/html_node/Channels.html).
 
----
 
 ### NixOS
 
@@ -160,7 +155,6 @@ The repository provides a Flake with a NixOS module.
    - `programs.mango.package` — the mango package to use, allows usage of custom mango drvs
    - `programs.mango.addLoginEntry` (default: `true`) — adds login entry to the display manager
 
----
 
 ### PikaOS
 
@@ -172,7 +166,6 @@ You can install it using the `pikman` package manager:
 pikman install mangowc
 ```
 
----
 
 ## Building from Source
 
