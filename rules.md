@@ -57,7 +57,7 @@ windowrule=Parameter:Values,Parameter:Values,appid:Values,title:Values
 | `unfocused_opacity` | integer | `0` / `1` | Window unfocused opacity |
 | `allow_csd` | integer | `0` / `1` | Allow client side decoration |
 
-> **💡 Tip:** For detailed visual effects configuration, see the [Window Effects](effects) page for blur, shadows, and opacity settings.
+> **Tip:** For detailed visual effects configuration, see the [Window Effects](effects) page for blur, shadows, and opacity settings.
 
 ### Layout & Scroller
 
@@ -66,7 +66,7 @@ windowrule=Parameter:Values,Parameter:Values,appid:Values,title:Values
 | `scroller_proportion` | float | 0.1-1.0 | Set scroller proportion |
 | `scroller_proportion_single` | float | 0.1-1.0 | Set scroller auto adjust proportion when it is single window |
 
-> **💡 Tip:** For comprehensive layout configuration, see the [Layouts](layouts) page for all layout options and detailed settings.
+> **Tip:** For comprehensive layout configuration, see the [Layouts](layouts) page for all layout options and detailed settings.
 
 ### Animation
 
@@ -77,7 +77,7 @@ windowrule=Parameter:Values,Parameter:Values,appid:Values,title:Values
 | `nofadein` | integer | `0` / `1` | Window ignores fade-in animation |
 | `nofadeout` | integer | `0` / `1` | Window ignores fade-out animation |
 
-> **💡 Tip:** For detailed animation configuration, see the [Animations](animations) page for available types and settings.
+> **Tip:** For detailed animation configuration, see the [Animations](animations) page for available types and settings.
 
 ### Terminal & Swallowing
 
@@ -94,7 +94,7 @@ windowrule=Parameter:Values,Parameter:Values,appid:Values,title:Values
 | `isunglobal` | integer | `0` / `1` | Open as unmanaged global window (for desktop pets or camera windows) |
 | `isnamedscratchpad` | integer | `0` / `1` | 0: disable, 1: named scratchpad |
 
-> **💡 Tip:** For scratchpad usage, see the [Scratchpad](scratchpad) page for detailed configuration examples.
+> **Tip:** For scratchpad usage, see the [Scratchpad](scratchpad) page for detailed configuration examples.
 
 ### Performance & Tearing
 
@@ -153,7 +153,7 @@ bind=alt,h,toggle_named_scratchpad,st-yazi,none,st -c st-yazi -e yazi
 
 You can set all parameters in one line. If only `id` is set, the rule is followed when the id matches. If any of `monitor_name`, `monitor_make`, `monitor_model`, or `monitor_serial` are set, the rule is followed only if **all** of the set monitor fields match.
 
-> **⚠️ Warning:** Layouts set in tag rules have a higher priority than monitor rule layouts.
+> **Warning:** Layouts set in tag rules have a higher priority than monitor rule layouts.
 
 **Format:**
 
@@ -163,7 +163,7 @@ tagrule=id:Values,monitor_name:eDP-1,Parameter:Values,Parameter:Values
 tagrule=id:Values,monitor_make:xxx,monitor_model:xxx,Parameter:Values
 ```
 
-> **💡 Tip:** See [Layouts](layouts#supported-layouts) for detailed descriptions of each layout type.
+> **Tip:** See [Layouts](layouts#supported-layouts) for detailed descriptions of each layout type.
 
 | Parameter | Type | Values | Description |
 | :--- | :--- | :--- | :--- |
@@ -200,7 +200,7 @@ tagrule=id:5,layout_name:tile,nmaster:2,mfact:0.6
 tagrule=id:6,monitor_name:HDMI-A-1,layout_name:monocle,no_render_border:1
 ```
 
-> **💡 Tip:** For Waybar configuration with persistent tags, see [Status Bar](status-bar) documentation.
+> **Tip:** For Waybar configuration with persistent tags, see [Status Bar](status-bar) documentation.
 
 ---
 
@@ -214,7 +214,7 @@ You can set all parameters in one line. Target "layer shell" surfaces like statu
 layerrule=layer_name:Values,Parameter:Values,Parameter:Values
 ```
 
-> **💡 Tip:** You can use `mmsg -e` to get the last open layer name for debugging.
+> **Tip:** You can use `mmsg -e` to get the last open layer name for debugging.
 
 | Parameter | Type | Values | Description |
 | :--- | :--- | :--- | :--- |
@@ -225,7 +225,7 @@ layerrule=layer_name:Values,Parameter:Values,Parameter:Values
 | `noanim` | integer | `0` / `1` | Disable layer animation |
 | `noshadow` | integer | `0` / `1` | Disable layer shadow |
 
-> **💡 Tip:** For animation types, see [Animations](animations#animation-types). For visual effects, see [Window Effects](effects).
+> **Tip:** For animation types, see [Animations](animations#animation-types). For visual effects, see [Window Effects](effects).
 
 ### Examples
 

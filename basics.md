@@ -52,7 +52,7 @@ Use with `source-optional` for shared configs across different setups.
 
 You can define environment variables directly within your config file. These are set before the window manager fully initializes.
 
-> **⚠️ Warning:** Environment variables defined here will be **reset** every time you reload the configuration.
+> **Warning:** Environment variables defined here will be **reset** every time you reload the configuration.
 
 ```ini
 env=GTK_THEME,Adwaita:dark

@@ -14,7 +14,7 @@ You can install it using an AUR helper like `yay` or `paru`:
 yay -S mangowm-git
 ```
 
-> **💡 Tip:** This package pulls the latest git version, ensuring you have the newest features and fixes.
+> **Tip:** This package pulls the latest git version, ensuring you have the newest features and fixes.
 
 ---
 
@@ -22,7 +22,7 @@ yay -S mangowm-git
 
 The package is in the third-party **Terra repository**. First, add the Terra Repository.
 
-> **⚠️ Warning — Requires sudo privileges:** Both commands require root privileges. Use `sudo` if needed.
+> **Warning:** Both commands require root privileges. Use `sudo` if needed.
 
 ```bash
 dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
@@ -89,7 +89,7 @@ The package definition is described in the source repository.
                %base-packages))
    ```
 
-> **💡 Tip:** For more information, see the [Guix System documentation](https://guix.gnu.org/manual/devel/en/html_node/Channels.html).
+> **Tip:** For more information, see the [Guix System documentation](https://guix.gnu.org/manual/devel/en/html_node/Channels.html).
 
 ---
 
@@ -177,7 +177,7 @@ pikman install mangowc
 
 If your distribution isn't listed above, or you want the latest unreleased changes, you can build mangowm from source.
 
-> **ℹ️ Info — Build Dependencies:** Ensure the following dependencies are installed before proceeding:
+> **Info:** Ensure the following dependencies are installed before proceeding:
 > - `glibc`
 > - `wayland`
 > - `wayland-protocols`

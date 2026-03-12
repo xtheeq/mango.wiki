@@ -14,7 +14,7 @@ Blur creates a frosted glass effect for transparent windows.
 | `blur_params_contrast` | `0.9` | Blur contrast adjustment. |
 | `blur_params_saturation` | `1.2` | Blur saturation adjustment. |
 
-> **⚠️ Warning:** Blur has a relatively high impact on performance. If your hardware is limited, it is not recommended to enable it. If you experience lag with blur on, ensure `blur_optimized=1` — disabling it will significantly increase GPU consumption and may cause rendering lag. To disable blur entirely, set `blur=0`.
+> **Warning:** Blur has a relatively high impact on performance. If your hardware is limited, it is not recommended to enable it. If you experience lag with blur on, ensure `blur_optimized=1` — disabling it will significantly increase GPU consumption and may cause rendering lag. To disable blur entirely, set `blur=0`.
 
 ---
 

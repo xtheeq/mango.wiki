@@ -9,7 +9,7 @@ bind[flags]=MODIFIERS,KEY,COMMAND,PARAMETERS
 - **Modifiers**: `SUPER`, `CTRL`, `ALT`, `SHIFT`, `NONE` (combine with `+`, e.g. `SUPER+CTRL+ALT`).
 - **Key**: Key name (from `xev` or `wev`) or keycode (e.g., `code:24` for `q`).
 
-> **ℹ️ Info:** `bind` automatically converts keysym to keycode for comparison. This makes it compatible with all keyboard layouts, but the matching may not always be precise. If a key combination doesn't work on your keyboard layout, use a keycode instead (e.g., `code:24` instead of `q`).
+> **Info:** `bind` automatically converts keysym to keycode for comparison. This makes it compatible with all keyboard layouts, but the matching may not always be precise. If a key combination doesn't work on your keyboard layout, use a keycode instead (e.g., `code:24` instead of `q`).
 
 ### Flags
 
@@ -165,7 +165,7 @@ bindr=Super,Super_L,spawn,rofi -show run
 
 ### Media Controls
 
-> **⚠️ Warning:** Some keyboards don't send standard media keys. Run `wev` and press your key to check the exact key name.
+> **Warning:** Some keyboards don't send standard media keys. Run `wev` and press your key to check the exact key name.
 
 #### Brightness
 

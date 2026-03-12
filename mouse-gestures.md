@@ -11,7 +11,7 @@ mousebind=MODIFIERS,BUTTON,COMMAND,PARAMETERS
 - **Modifiers**: `SUPER`, `CTRL`, `ALT`, `SHIFT`, `NONE`. Combine with `+` (e.g., `SUPER+CTRL`)
 - **Buttons**: `btn_left`, `btn_right`, `btn_middle`, `btn_side`, `btn_extra`, `btn_forward`, `btn_back`, `btn_task`
 
-> **⚠️ Warning — NONE Modifier Behavior:** When modifiers are set to `NONE`, only `btn_middle` works in normal mode. `btn_left` and `btn_right` only work in overview mode.
+> **Warning:** When modifiers are set to `NONE`, only `btn_middle` works in normal mode. `btn_left` and `btn_right` only work in overview mode.
 
 ### Examples
 
@@ -63,7 +63,7 @@ gesturebind=MODIFIERS,DIRECTION,FINGERS,COMMAND,PARAMETERS
 - **Direction**: `up`, `down`, `left`, `right`
 - **Fingers**: `3` or `4`
 
-> **ℹ️ Info — Touchpad Setup Required:** Gestures require proper touchpad configuration. See [Input Devices](input) for touchpad settings like `tap_to_click` and `disable_while_typing`.
+> **Info:** Gestures require proper touchpad configuration. See [Input Devices](input) for touchpad settings like `tap_to_click` and `disable_while_typing`.
 
 ### Examples
 
@@ -95,7 +95,7 @@ switchbind=FOLD_STATE,COMMAND,PARAMETERS
 
 - **Fold State**: `fold` (lid closed), `unfold` (lid opened)
 
-> **⚠️ Warning — System Configuration Required:** Disable system lid handling in `/etc/systemd/logind.conf`:
+> **Warning:** Disable system lid handling in `/etc/systemd/logind.conf`:
 >
 > ```ini
 > HandleLidSwitch=ignore

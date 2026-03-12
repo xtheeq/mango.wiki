@@ -124,7 +124,7 @@ Use `mmsg -g -k` to query the current keyboard layout at any time.
 
 To use Fcitx5 or IBus, set these environment variables in your config file.
 
-> **ℹ️ Info:** These settings require a restart of the window manager to take effect.
+> **Info:** These settings require a restart of the window manager to take effect.
 
 **For Fcitx5:**
 

@@ -35,7 +35,7 @@ The Scroller layout positions windows in a scrollable strip, similar to PaperWM.
 | `scroller_ignore_proportion_single` | `1` | Ignore proportion adjustments for single windows. |
 | `scroller_default_proportion_single` | `1.0` | Default proportion for single windows in scroller. **Requires `scroller_ignore_proportion_single=0` to take effect.** |
 
-> **⚠️ Warning:** `scroller_prefer_overspread`, `scroller_focus_center`, and `scroller_prefer_center` interact with each other. Their priority order is:
+> **Warning:** `scroller_prefer_overspread`, `scroller_focus_center`, and `scroller_prefer_center` interact with each other. Their priority order is:
 >
 > **scroller_prefer_overspread > scroller_focus_center > scroller_prefer_center**
 >

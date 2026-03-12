@@ -39,7 +39,7 @@ You can also color-code windows based on their state:
 | Global | `globalcolor` | `0xb153a7ff` |
 | Overlay | `overlaycolor` | `0x14a57cff` |
 
-> **💡 Tip:** For scratchpad window sizing, see [Scratchpad](scratchpad) configuration.
+> **Tip:** For scratchpad window sizing, see [Scratchpad](scratchpad) configuration.
 
 ## Cursor Theme
 
@@ -50,5 +50,5 @@ cursor_size=24
 cursor_theme=Adwaita
 ```
 
-> **💡 Tip:** You may also want to set the `XCURSOR_SIZE` environment variable to match:
+> **Tip:** You may also want to set the `XCURSOR_SIZE` environment variable to match:
 > `env=XCURSOR_SIZE,24`

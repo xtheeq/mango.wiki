@@ -8,7 +8,7 @@ You can configure each display output individually using the `monitorrule` keywo
 monitorrule=name:Values,Parameter:Values,Parameter:Values
 ```
 
-> **ℹ️ Info:** If any of the matching fields (`name`, `make`, `model`, `serial`) are set, **all** of the set ones must match to be considered a match. Use `wlr-randr` to get your monitor's name, make, model, and serial.
+> **Info:** If any of the matching fields (`name`, `make`, `model`, `serial`) are set, **all** of the set ones must match to be considered a match. Use `wlr-randr` to get your monitor's name, make, model, and serial.
 
 ### Parameters
 
@@ -41,7 +41,7 @@ monitorrule=name:Values,Parameter:Values,Parameter:Values
 | `6` | Flip + 180° counter-clockwise |
 | `7` | Flip + 270° counter-clockwise |
 
-> **❗ Critical — XWayland & Coordinates:** If you use XWayland applications, **never use negative coordinates** for your monitor positions. This is a known XWayland bug that causes click events to malfunction. Always arrange your monitors starting from `0,0` and extending into positive coordinates.
+> **Critical:** If you use XWayland applications, **never use negative coordinates** for your monitor positions. This is a known XWayland bug that causes click events to malfunction. Always arrange your monitors starting from `0,0` and extend into positive coordinates.
 
 ### Examples
 
@@ -64,7 +64,7 @@ Several commands (`focusmon`, `tagmon`, `disable_monitor`, `enable_monitor`, `to
 
 **Format:**
 
-```
+```text
 name:xxx&&make:xxx&&model:xxx&&serial:xxx
 ```
 
@@ -121,7 +121,7 @@ windowrule=force_tearing:1,title:vkcube
 
 ### Graphics Card Compatibility
 
-> **⚠️ Warning — Important:** Some graphics cards require setting the `WLR_DRM_NO_ATOMIC` environment variable before mango starts to successfully enable tearing.
+> **Warning:** Some graphics cards require setting the `WLR_DRM_NO_ATOMIC` environment variable before mango starts to successfully enable tearing.
 
 Add this to `/etc/environment` and reboot:
 
@@ -240,7 +240,7 @@ exec=xwayland-satellite :2
 monitorrule=name:eDP-1,width:1920,height:1080,refresh:60,x:0,y:0,scale:1.4,vrr:0,rr:0
 ```
 
-> **⚠️ Warning:** Use a `DISPLAY` value other than `:1` to avoid conflicting with mangowm.
+> **Warning:** Use a `DISPLAY` value other than `:1` to avoid conflicting with mangowm.
 
 ---
 

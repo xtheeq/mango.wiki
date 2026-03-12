@@ -1,13 +1,13 @@
 **mango** is a Wayland compositor based on [dwl](https://codeberg.org/dwl/dwl/). It aims to be as lightweight as `dwl` and can be built completely within a few seconds, without compromising on functionality.
 
-> **Philosophy:** **Lightweight & Fast Build**: mango is designed to be minimal yet functional. It compiles in seconds and offers a robust set of features out of the box.
+> **Philosophy:** **Lightweight & Fast**: mango is designed to be minimal yet functional. It compiles in seconds and offers a robust set of features out of the box.
 
 ## Feature Highlights
 
 Beyond basic window management, mangowm provides a rich set of features designed for a modern Wayland experience.
 
-- **[Fluid Animations](animations)** — Smooth, customizable animations for opening, moving, and closing windows, as well as tag switching.
-- **[Flexible Layouts](layouts)** — Supports Scroller, Master-Stack, Monocle, Grid, Deck, and more, with per-tag layouts.
+- **[Animations](animations)** — Smooth, customizable animations for opening, moving, closing windows and tag switching.
+- **[Layouts](layouts)** — Supports Scroller, Master-Stack, Monocle, Grid, Deck, and more, with per-tag layouts.
 - **[Visual Effects](effects)** — Built-in blur, shadows, corner radius, and opacity effects powered by scenefx.
 - **[IPC & Scripting](ipc)** — Control the compositor externally with robust IPC support for custom scripts and widgets.
 
