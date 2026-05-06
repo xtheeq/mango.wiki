@@ -21,6 +21,9 @@ rootcolor=0x323232ff
 # Inactive window border
 bordercolor=0x444444ff
 
+# Drop shadow when dragging windows
+dropcolor=0x8FBA7C55
+
 # Active window border
 focuscolor=0xc66b25ff
 
@@ -49,6 +52,3 @@ Set the size and theme of your mouse cursor.
 cursor_size=24
 cursor_theme=Adwaita
 ```
-
-> **Tip:** You may also want to set the `XCURSOR_SIZE` environment variable to match:
-> `env=XCURSOR_SIZE,24`

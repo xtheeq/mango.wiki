@@ -4,6 +4,18 @@ mangowm is available as a pre-built package on several distributions. Choose you
 
 ---
 
+### AerynOS
+
+mangowm is available in the **AerynOS package repository**.
+
+You can install it using the `moss` package manager:
+
+```bash
+sudo moss install mangowm
+```
+
+---
+
 ### Arch Linux
 
 mangowm is available in the **Arch User Repository (AUR)**.
@@ -168,7 +180,7 @@ mangowm is available in the **PikaOS package repository**.
 You can install it using the `pikman` package manager:
 
 ```bash
-pikman install mangowc
+pikman install mangowm
 ```
 
 ---
@@ -178,16 +190,12 @@ pikman install mangowc
 If your distribution isn't listed above, or you want the latest unreleased changes, you can build mangowm from source.
 
 > **Info:** Ensure the following dependencies are installed before proceeding:
-> - `glibc`
 > - `wayland`
 > - `wayland-protocols`
 > - `libinput`
 > - `libdrm`
 > - `libxkbcommon`
 > - `pixman`
-> - `git`
-> - `meson`
-> - `ninja`
 > - `libdisplay-info`
 > - `libliftoff`
 > - `hwdata`
@@ -201,7 +209,7 @@ You will need to build `wlroots` and `scenefx` manually as well.
 1. **Build wlroots**
    Clone and install the specific version required (check README for latest version).
    ```bash
-   git clone -b 0.19.2 https://gitlab.freedesktop.org/wlroots/wlroots.git
+   git clone -b 0.19.3 https://gitlab.freedesktop.org/wlroots/wlroots.git
    cd wlroots
    meson build -Dprefix=/usr
    sudo ninja -C build install
