@@ -2,6 +2,7 @@
 
 - [[installation|Installation]]
 - [[quick-start|Quick Start]]
+- [[nix-options|Nix Options]]
 - [[ipc|Ipc]]
 - [[faq|Faq]]
 
