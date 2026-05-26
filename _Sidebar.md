@@ -1,6 +1,5 @@
-## (Git)
+## General
 
-- [[index|Index]]
 - [[installation|Installation]]
 - [[quick-start|Quick Start]]
 - [[screenshot|Screenshot]]
@@ -8,22 +7,29 @@
 - [[ipc|Ipc]]
 - [[faq|Faq]]
 
-## V0.13.0
+## Bindings
 
-- [[index|Index]]
-- [[installation|Installation]]
-- [[quick-start|Quick Start]]
-- [[screenshot|Screenshot]]
-- [[nix-options|Nix Options]]
-- [[ipc|Ipc]]
-- [[faq|Faq]]
+- [[keys|Keys]]
+- [[mouse-gestures|Mouse Gestures]]
 
-## V0.13.1
+## Configuration
 
-- [[index|Index]]
-- [[installation|Installation]]
-- [[quick-start|Quick Start]]
-- [[screenshot|Screenshot]]
-- [[nix-options|Nix Options]]
-- [[ipc|Ipc]]
-- [[faq|Faq]]
+- [[basics|Basics]]
+- [[monitors|Monitors]]
+- [[input|Input]]
+- [[xdg-portals|Xdg Portals]]
+- [[miscellaneous|Miscellaneous]]
+
+## Visuals
+
+- [[theming|Theming]]
+- [[status-bar|Status Bar]]
+- [[effects|Effects]]
+- [[animations|Animations]]
+
+## Window Management
+
+- [[layouts|Layouts]]
+- [[rules|Rules]]
+- [[overview|Overview]]
+- [[scratchpad|Scratchpad]]
