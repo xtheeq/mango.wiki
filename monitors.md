@@ -100,6 +100,8 @@ Tearing allows games to bypass the compositor's VSync for lower latency.
 | `allow_tearing` | `0` | Global tearing control: `0` (Disable), `1` (Enable), `2` (Fullscreen only). |
 
 ## HDR
+> HDR is only supported in wl-only branch, since it requires the `vulkan` renderer but scenefx is not supported yet.
+
 | Setting | Default | Description |
 | :--- | :--- | :--- |
 | `hdr_depth` | `2`| Set the hdr depth for the current display. `0` is Default, `1` is HDR8, `2` is HDR10. |
@@ -108,7 +110,7 @@ Tearing allows games to bypass the compositor's VSync for lower latency.
 - you must set `env=WLR_RENDERER,vulkan` before mango starts.
 
 #### for example(must relogin once after setting):
-```conf
+```ini
 env=WLR_RENDERER,vulkan
 monitorrule=name:eDP-1,model:0x15F5,width:1920,height:1080,refresh:60,x:0,y:0,scale:1,vrr:0,rr:0:hdr:1
 ```
@@ -168,28 +170,27 @@ Some GPUs have compatibility issues with `syncobj_enable=1` — it may crash app
 ## Power Management
 
 You can control monitor power using the `mmsg` IPC tool.
-> Notice: This command does not remove the monitor, it only turns it off.
-> if you want completely remove monitor, just use `wlr-randr`
+> Notice: This sleep command does not remove the monitor, it only turns the power off.
 
 ```bash
-# Turn off
-mmsg dispatch disable_monitor,eDP-1
+# Turn power off
+mmsg dispatch sleep_monitor,eDP-1
 
-# Turn on
-mmsg dispatch enable_monitor,eDP-1
+# Turn power on
+mmsg dispatch wakeup_monitor,eDP-1
 
-# Toggle
-mmsg dispatch toggle_monitor,eDP-1
+# Toggle power
+mmsg dispatch sleep_toggle_monitor,eDP-1
 ```
 
 You can also use `wlr-randr` for monitor management:
 
 ```bash
 # remove a monitor
-wlr-randr --output eDP-1 --off
+mmsg dispatch disable_monitor,eDP-1
 
 # add a monitor
-wlr-randr --output eDP-1 --on
+mmsg dispatch enable_monitor,eDP-1
 
 # Show all monitors spec
 wlr-randr
