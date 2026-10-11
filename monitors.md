@@ -1,11 +1,11 @@
 ## Monitor Rules
 
-You can configure each display output individually using the `monitorrule` keyword.
+You can configure each display output individually using the `monitor_rule` keyword.
 
 **Syntax:**
 
 ```ini
-monitorrule=name:Values,Parameter:Values,Parameter:Values
+monitor_rule=name:Values,Parameter:Values,Parameter:Values
 ```
 
 > **Info:** If any of the matching fields (`name`, `make`, `model`, `serial`) are set, **all** of the set ones must match to be considered a match. Use `wlr-randr` to get your monitor's name, make, model, and serial.
@@ -26,9 +26,26 @@ monitorrule=name:Values,Parameter:Values,Parameter:Values
 | `scale` | float | 0.01-100.0 | Monitor scale |
 | `vrr` | integer | 0, 1 | Enable variable refresh rate |
 | `hdr` | integer | 0, 1 | Enable hdr support |
+| `hdr_min_lum` | float | 0.0-10000.0 | Mastering display minimum luminance, cd/m² (0 = unset) |
+| `hdr_max_lum` | float | 0.0-10000.0 | Mastering display peak luminance, also sent as max_cll, cd/m² (0 = unset) |
+| `hdr_max_avg_lum` | float | 0.0-10000.0 | Max frame-average light level (max_fall), cd/m² (0 = unset) |
+| `hdr_force` | integer | 0, 1 | Enable HDR even when the EDID does not advertise BT.2020/PQ |
+| `icc` | string | - | Path to an ICC profile applied as the output color transform (e.g. `/usr/share/color/icc/MyDisplay.icc`). Mutually exclusive with `hdr`: when both are set, HDR takes precedence and the ICC profile is ignored. Set `hdr:0` to use the ICC profile |
 | `rr` | integer | 0-7 | Monitor transform |
 | `custom` | integer | 0, 1 | Enable custom mode (not supported on all displays — may cause black screen) |
 | `disable` | integer | 0, 1 | Disable the monitor |
+| `primary` | integer | 0, 1 | Make this monitor the X11 (RandR) primary output for XWayland |
+
+### Primary Output
+
+X11 clients — notably fullscreen games that confine or lock the pointer — use the RandR primary output to decide their coordinate origin. The primary output is therefore only ever changed when monitor rules are applied (at startup, on output hotplug, on a config reload), and never as focus or the pointer moves between monitors.
+
+Add `primary:1` to the rule of the monitor you want X11 to treat as primary. The rules are matched in order and only the first matching rule applies to a monitor, so put the `primary:1` on the rule that actually matches your display. If several rules ask for it, the earliest one wins. Without any `primary:1` rule the monitor of the first matching rule is used, and the first connected monitor when no rule matches at all.
+
+```ini
+# Play on the second display: make it the X11 primary output
+monitor_rule=name:^DP-2$,width:2560,height:1440,refresh:144,x:1920,y:0,primary:1
+```
 
 ### Transform Values
 
@@ -51,13 +68,13 @@ monitorrule=name:Values,Parameter:Values,Parameter:Values
 
 ```ini
 # Laptop display: 1080p, 60Hz, positioned at origin
-monitorrule=name:^eDP-1$,width:1920,height:1080,refresh:60,x:0,y:10
+monitor_rule=name:^eDP-1$,width:1920,height:1080,refresh:60,x:0,y:10
 
 # Match by make and model instead of name
-monitorrule=make:Chimei Innolux Corporation,model:0x15F5,width:1920,height:1080,refresh:60,x:0,y:0
+monitor_rule=make:Chimei Innolux Corporation,model:0x15F5,width:1920,height:1080,refresh:60,x:0,y:0
 
 # Virtual monitor with pattern matching
-monitorrule=name:HEADLESS-.*,width:1920,height:1080,refresh:60,x:1926,y:0,scale:1,rr:0,vrr:0
+monitor_rule=name:HEADLESS-.*,width:1920,height:1080,refresh:60,x:1926,y:0,scale:1,rr:0,vrr:0
 ```
 
 ---
@@ -106,14 +123,68 @@ Tearing allows games to bypass the compositor's VSync for lower latency.
 | :--- | :--- | :--- |
 | `hdr_depth` | `2`| Set the hdr depth for the current display. `0` is Default, `1` is HDR8, `2` is HDR10. |
 
-- you should enable HDR in monitorrule first, refer to [Monitors — Monitor Rules](monitors#monitor-rules)
+- you should enable HDR in monitor_rule first, refer to [Monitors — Monitor Rules](monitors#monitor-rules)
 - you must set `env=WLR_RENDERER,vulkan` before mango starts.
 
 #### for example(must relogin once after setting):
 ```ini
 env=WLR_RENDERER,vulkan
-monitorrule=name:eDP-1,model:0x15F5,width:1920,height:1080,refresh:60,x:0,y:0,scale:1,vrr:0,rr:0:hdr:1
+monitor_rule=name:eDP-1,model:0x15F5,width:1920,height:1080,refresh:60,x:0,y:0,scale:1,vrr:0,rr:0:hdr:1
 ```
+
+### Toggling HDR at runtime
+
+`monitor_rule` sets the state at startup; `togglehdr` changes it without a config
+reload, the way sway's `output <name> hdr on|off|toggle` does.
+
+```sh
+mmsg dispatch togglehdr              # toggle the focused monitor
+mmsg dispatch togglehdr,on           # force on
+mmsg dispatch togglehdr,off,eDP-1    # a named output
+mmsg dispatch togglehdr,toggle,all   # every output at once
+```
+
+With no argument it toggles the focused monitor. Reloading the config re-applies
+`monitor_rule` and overrides whatever `togglehdr` last set.
+
+`all` applies to every enabled output. In toggle mode it makes one decision for
+all of them — if anything is on, everything goes off — rather than flipping each
+output against its own state. Outputs that cannot do HDR are skipped without
+their state being touched.
+
+### Mastering display metadata
+
+`hdr:1` alone declares BT.2020 primaries and the PQ transfer function, but leaves
+the mastering display fields at zero, so the panel has nothing to tone-map
+against. Set them to your panel's values:
+
+```ini
+monitor_rule=name:eDP-1,...,hdr:1,hdr_max_lum:616,hdr_max_avg_lum:400
+```
+
+`di-edid-decode` prints them under *HDR Static Metadata Data Block*. `hdr_max_lum`
+is sent both as the mastering peak and as max_cll. Leaving any of the three at `0`
+leaves that field unset, which is the previous behaviour.
+
+> `hdr_min_lum` has no effect on wlroots 0.20.x: the minimum was scaled the wrong
+> way in `backend/drm/atomic.c` and every value underflowed to 0. Fixed upstream
+> by wlroots commit `f6a01b40`, not backported to the 0.20 branch.
+
+### Panels whose EDID hides the HDR block
+
+Some panels declare HDR only inside a **DisplayID 2.0** extension, with the
+CTA-861 blocks nested in a container (tag `0x81`). This is legal EDID 1.4, but
+wlroots reads HDR capability through libdisplay-info's CTA path and comes back
+empty, so `hdr:1` is silently ignored on a panel that handles PQ.
+
+`hdr_force:1` skips the two EDID-derived checks:
+
+```ini
+monitor_rule=name:eDP-1,...,hdr:1,hdr_force:1,hdr_max_lum:616,hdr_max_avg_lum:400
+```
+
+It does not skip the renderer check: output colour transforms only exist in the
+Vulkan renderer, so `WLR_RENDERER=vulkan` is still required.
 
 
 ### Configuration
@@ -129,7 +200,7 @@ allow_tearing=1
 Use a window rule to force tearing for specific games.
 
 ```ini
-windowrule=force_tearing:1,title:vkcube
+window_rule=force_tearing:1,title:vkcube
 ```
 
 ### Tearing Behavior Matrix
@@ -163,7 +234,7 @@ WLR_DRM_DEVICES=/dev/dri/card1 mango
 WLR_DRM_DEVICES=/dev/dri/card0:/dev/dri/card1 mango
 ```
 
-Some GPUs have compatibility issues with `syncobj_enable=1` — it may crash apps like `kitty` that use syncobj. Set `env=WLR_DRM_NO_ATOMIC,1` in `config.conf` and relogin to resolve this.
+Some GPUs have compatibility issues with `sync_obj_enable=1` — it may crash apps like `kitty` that use syncobj. Set `env=WLR_DRM_NO_ATOMIC,1` in `config.conf` and relogin to resolve this.
 
 ---
 
@@ -198,64 +269,31 @@ wlr-randr
 
 ---
 
-## Screen Scale
-
-### Without Global Scale (Recommended)
-
-- If you do not use XWayland apps, you can use monitor rules or `wlr-randr` to set a global monitor scale.
-- If you are using XWayland apps, it is not recommended to set a global monitor scale.
-
-You can set scale like this, for example with a 1.4 factor.
-
-**Dependencies:**
-
-```bash
-yay -S xorg-xrdb
-yay -S xwayland-satellite
-```
-
-**In config file:**
+## Screen Scale(1.5 scale example)
 
 ```ini
-env=QT_AUTO_SCREEN_SCALE_FACTOR,1
-env=QT_WAYLAND_FORCE_DPI,140
+# don't scale xwayland in global to avoid blurry
+xwayland_ignore_scale=1
+# scale:1.5 to scale native wayland app
+monitor_rule=name:eDP-1,width:1920,height:1080,refresh:60,x:0,y:0,scale:1.5
+# use dpi to scale xwayland(1.5 * 96 = 144)
+exec_once=echo "Xft.dpi: 144" | xrdb -merge
 ```
 
-**In autostart:**
+### Blurry Electron and Chromium apps under fractional scaling
 
-```bash
-echo "Xft.dpi: 140" | xrdb -merge
-gsettings set org.gnome.desktop.interface text-scaling-factor 1.4
-```
+Electron-based applications (VSCodium, Spotify, Discord, ...) and Chromium
+browsers can look blurry when the monitor uses a fractional `scale` (for
+example `scale:1.25`). This is a compatibility issue with fractional scaling,
+and such a window becomes sharp again once it is maximized or fullscreened.
 
-**Edit autostart for XWayland:**
-
-```bash
-# Start xwayland
-/usr/sbin/xwayland-satellite :11 &
-# Apply scale 1.4 for xwayland
-sleep 0.5s && echo "Xft.dpi: 140" | xrdb -merge
-```
-
-### Using xwayland-satellite to Prevent Blurry XWayland Apps
-
-If you use fractional scaling, you can use `xwayland-satellite` to automatically scale XWayland apps to prevent blurriness, for example with a scale of 1.4.
-
-**Dependencies:**
-
-```bash
-yay -S xwayland-satellite
-```
-
-**In config file:**
+Add a window rule to open the affected applications maximized, which fixes the
+blur:
 
 ```ini
-env=DISPLAY,:2
-exec-once=xwayland-satellite :2
-monitorrule=name:eDP-1,width:1920,height:1080,refresh:60,x:0,y:0,scale:1.4,vrr:0,rr:0
+# VSCodium
+window_rule=force_fake_maximize:1,app_id:codium
 ```
-
-> **Warning:** Use a `DISPLAY` value other than `:1` to avoid conflicting with mangowm.
 
 ---
 

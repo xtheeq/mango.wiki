@@ -15,6 +15,7 @@
 ## Configuration
 
 - [[basics|Basics]]
+- [[toml|Toml]]
 - [[monitors|Monitors]]
 - [[input|Input]]
 - [[xdg-portals|Xdg Portals]]
