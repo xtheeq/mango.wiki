@@ -78,6 +78,6 @@ git clone https://github.com/DreamMaoMao/mango-config.git ~/.config/mango
 
 Now that you are up and running, dive deeper into customizing mangowm:
 
-- [Configure Monitors](monitors) — Set up resolution, scaling, and multi-monitor layouts.
-- [Window Rules](rules#window-rules) — Define how specific applications should behave.
-- [Appearance](theming) — Customize colors, borders, gaps, and effects.
+- [Configure Monitors](configuration-monitors) — Set up resolution, scaling, and multi-monitor layouts.
+- [Window Rules](window-management-rules#window-rules) — Define how specific applications should behave.
+- [Appearance](visuals-theming) — Customize colors, borders, gaps, and effects.

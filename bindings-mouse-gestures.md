@@ -2,7 +2,7 @@
 
 Assign actions to mouse button presses with optional modifier keys.
 
-> **Info:** All of the bindings in this page (`mousebind`, `axisbind`, `gesturebind`, `switchbind`) support key modes via `key_mode=<name>`, using the exact same rules as `bind`. See [Keys: Key Modes](keys).
+> **Info:** All of the bindings in this page (`mousebind`, `axisbind`, `gesturebind`, `switchbind`) support key modes via `key_mode=<name>`, using the exact same rules as `bind`. See [Keys: Key Modes](bindings-keys).
 
 ### Syntax
 
@@ -40,6 +40,9 @@ axisbind=MODIFIERS,DIRECTION,COMMAND,PARAMETERS
 
 - **Direction**: `UP`, `DOWN`, `LEFT`, `RIGHT`
 
+Matched wheel actions use `axis_bind_apply_timeout`. Lower values apply the
+binding more often; higher values apply it less often.
+
 ### Examples
 
 ```ini
@@ -51,7 +54,7 @@ axisbind=SUPER,DOWN,viewtoright_have_client
 
 ## Gesture Bindings
 
-Enable trackpad swipe gestures for navigation and window management.
+Enable trackpad swipe and pinch gestures for navigation and window management.
 
 ### Syntax
 
@@ -59,10 +62,22 @@ Enable trackpad swipe gestures for navigation and window management.
 gesturebind=MODIFIERS,DIRECTION,FINGERS,COMMAND,PARAMETERS
 ```
 
-- **Direction**: `up`, `down`, `left`, `right`
-- **Fingers**: `3` or `4`
+- **Direction**: `up`, `down`, `left`, `right`, `inward`, `outward`
+- **Fingers**: `3` or `4` for swipes, `2` or more for pinches
 
-> **Info:** Gestures require proper trackpad configuration. See [Input Devices](input) for trackpad settings like `tap_to_click` and `trackpad_disable_while_typing`.
+> **Info:** Gestures require proper trackpad configuration. See [Input Devices](configuration-input) for trackpad settings like `tap_to_click` and `trackpad_disable_while_typing`.
+
+### Pinch bindings
+
+```ini
+gesture_live=1
+
+# Pinch inward -> open workspace overview
+gesturebind=none,inward,2,enterworkspaceoverview,all
+
+# Pinch outward -> close workspace overview
+gesturebind=none,outward,2,leaveworkspaceoverview
+```
 
 ### Drag previews for bound gestures
 
@@ -75,10 +90,10 @@ gesturebind=none,right,4,viewprev_have_client
 # left drag -> next tag
 gesturebind=none,left,4,viewnext_have_client
 
-# swipe up -> overview
-gesturebind=none,up,4,toggleoverview
-# swipe down -> close overview
-gesturebind=none,down,4,toggleoverview
+# swipe up -> workspace overview
+gesturebind=none,up,4,enterworkspaceoverview
+# swipe down -> close workspace overview
+gesturebind=none,down,4,leaveworkspaceoverview
 ```
 
 Set `gesture_live=0` to disable previews and act only on release.
@@ -95,8 +110,8 @@ gesturebind=none,down,3,focusdir,down
 # 4-finger: Workspace navigation (right drag -> previous tag, left drag -> next)
 gesturebind=none,right,4,viewprev_have_client
 gesturebind=none,left,4,viewnext_have_client
-gesturebind=none,up,4,toggleoverview
-gesturebind=none,down,4,toggleoverview
+gesturebind=none,up,4,enterworkspaceoverview
+gesturebind=none,down,4,leaveworkspaceoverview
 ```
 
 ---

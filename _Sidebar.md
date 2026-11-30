@@ -1,36 +1,39 @@
-## General
-
-- [[installation|Installation]]
-- [[quick-start|Quick Start]]
-- [[screenshot|Screenshot]]
-- [[nix-options|Nix Options]]
-- [[ipc|Ipc]]
-- [[faq|Faq]]
-
-## Bindings
-
-- [[keys|Keys]]
-- [[mouse-gestures|Mouse Gestures]]
+## Getting Started
+- [[Introduction|Home]]
+- [[Installation|installation]]
+- [[Quick Start|quick-start]]
 
 ## Configuration
 
-- [[basics|Basics]]
-- [[toml|Toml]]
-- [[monitors|Monitors]]
-- [[input|Input]]
-- [[xdg-portals|Xdg Portals]]
-- [[miscellaneous|Miscellaneous]]
+## Examples
+- [[Game Suggestions|game-suggestion]]
+- [[Screenshots|screenshot]]
+
+## Reference
+- [[Nix Module Options|nix-options]]
+- [[IPC|ipc]]
+- [[FAQ|faq]]
+
+## Bindings & Input
+- [[Key Bindings|bindings-keys]]
+- [[Mouse & Gestures|bindings-mouse-gestures]]
+
+## Configuration
+- [[Basic Configuration|configuration-basics]]
+- [[TOML Conversion|configuration-toml]]
+- [[Monitors|configuration-monitors]]
+- [[Input Devices|configuration-input]]
+- [[XDG Portals|configuration-xdg-portals]]
+- [[Miscellaneous|configuration-miscellaneous]]
 
 ## Visuals
-
-- [[theming|Theming]]
-- [[status-bar|Status Bar]]
-- [[effects|Effects]]
-- [[animations|Animations]]
+- [[Theming|visuals-theming]]
+- [[Status Bar|visuals-status-bar]]
+- [[Window Effects|visuals-effects]]
+- [[Animations|visuals-animations]]
 
 ## Window Management
-
-- [[layouts|Layouts]]
-- [[rules|Rules]]
-- [[overview|Overview]]
-- [[scratchpad|Scratchpad]]
+- [[Layouts|window-management-layouts]]
+- [[Rules|window-management-rules]]
+- [[Overview|window-management-overview]]
+- [[Scratchpad|window-management-scratchpad]]

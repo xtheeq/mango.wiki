@@ -6,9 +6,9 @@
 
 Beyond basic window management, mangowm provides a rich set of features designed for a modern Wayland experience.
 
-- **[Animations](animations)** — Smooth, customizable animations for opening, moving, closing windows and tag switching.
-- **[Layouts](layouts)** — Supports Scroller, Master-Stack, Monocle, Grid, Deck, and more, with per-tag layouts.
-- **[Visual Effects](effects)** — Built-in blur, shadows, corner radius, and opacity effects powered by scenefx.
+- **[Animations](visuals-animations)** — Smooth, customizable animations for opening, moving, closing windows and tag switching.
+- **[Layouts](window-management-layouts)** — Supports Scroller, Master-Stack, Monocle, Grid, Deck, and more, with per-tag layouts.
+- **[Visual Effects](visuals-effects)** — Built-in blur, shadows, corner radius, and opacity effects powered by scenefx.
 - **[IPC & Scripting](ipc)** — Control the compositor externally with robust IPC support for custom scripts and widgets.
 
 ## Additional Features
